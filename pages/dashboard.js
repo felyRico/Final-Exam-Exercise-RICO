@@ -114,8 +114,6 @@ const Dashboard = ({ totalStudentsCount, majorsList }) => {
 export async function getServerSideProps() {
   try {
     const resCategories = await axios.get("https://dummyjson.com/products/categories");
-    // Normalize incoming data into an array of strings. Some APIs return
-    // string categories, others may return objects like { slug, name, url }.
     let majorsList = resCategories.data || [];
     if (Array.isArray(majorsList)) {
       majorsList = majorsList.map((item) =>
